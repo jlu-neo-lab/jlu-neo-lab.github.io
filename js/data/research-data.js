@@ -1,5 +1,28 @@
 // 论文详情数据
 const researchDetails = {
+
+ "WeCon": {
+    title:
+      "WeCon: An Efficient Weight-Conditioned Neural Solver for Multi-Objective Combinatorial Optimization Problems",
+    venue: "AAAI",
+    date: "2027",
+    authors:
+      "Xuan Wu, Jinbiao Chen, Yang Li, Lijie Wen, Chunguo Wu, Yuanshu Li, Yubin Xiao, Chunyan Miao, You Zhou, Di Wang",
+    abstract: "Existing neural solvers for Multi-Objective Combinatorial Optimization Problems (MOCOPs) commonly adopt decomposition-based strategies that scalarize a MOCOP into multiple subproblems associated with distinct weight vectors. However, they either inject weights only once during decoding, limiting weight-conditioned context modeling, or primarily during encoding, causing weight-signal dilution during decoding. Moreover, their preference optimization methods rely on stochastic policy sampling to construct solution pairs for training solvers, which often produces less informative pairs and thus leads to low training effectiveness. To better address these limitations, we propose an efficient Weight-Conditioned neural solver (WeCon). Specifically, we design an encoder layer with two attention blocks and our proposed Dual-Stage Weight Fusion block to facilitate harmonious interaction between instance features and weights, thereby generating informative weight-conditioned context. We further introduce a plug-and-play Residual Fusion block in the decoder to alleviate weight-signal dilution. Finally, we propose Effective Preference Optimization, which constructs high-quality solutions, thereby generating more informative pairs to improve training effectiveness.  Experimental results on four MOCOP variants across different problem scales and distribution patterns demonstrate that WeCon achieves HyperVolume (HV) performance comparable to the state-of-the-art (SOTA) mixture-of-experts solver POCCO-W, while requiring approximately 40% less inference time. Moreover, the variant WeCon-CCO, which adopts an enhanced decoder, achieves the best overall HV performance with increased inference time. Ablation studies validate the contributions of all proposed designs.",
+    paperLink: "https://arxiv.org/abs/2605.22876",
+  },
+
+  "ULAS": {
+    title:
+      "ULAS: A Universal and Lossless Framework for Accelerating Autoregressive Vehicle Routing Problem Solvers",
+    venue: "AAAI",
+    date: "2027",
+    authors:
+      "Minglei Fan, Yubin Xiao, Xuan Wu, Yuanshu Li, You Zhou, Di Wang",
+    abstract: "Autoregressive (AR) solvers have shown remarkable success in generating high-quality solutions for Vehicle Routing Problems~(VRPs), yet their inherently sequential decoding paradigm incurs significant inference overhead. Inspired by the spatial locality of VRPs and the speculative decoding technique from Large Language Models (LLMs), we propose ULAS, a training-free inference acceleration framework for AR solvers that reformulates sequential routing decoding into an efficient draft-and-verify pipeline. ULAS proceeds through three stages: lightweight solution candidate generation, parallel verification, and consistency check with conflict truncation. A fast greedy heuristic leverages spatial topological priors to construct multi-step solution candidates, while the AR solver performs parallel verification to guarantee decoding fidelity. By verifying multiple solution candidates in a single AR solver call, ULAS reduces the number of sequential AR solver calls while fully preserving solution quality. Extensive experiments conducted on the Traveling Salesman Problem (TSP), Asymmetric TSP (ATSP), Capacitated VRP (CVRP), and real-world benchmarks demonstrate that ULAS achieves lossless inference acceleration, reducing inference time of state-of-the-art (SOTA) solvers by up to 61.8% with no degradation in solution quality. Furthermore, ULAS is solver-agnostic and can be seamlessly applied to multiple SOTA AR solvers without additional training.",
+    paperLink: ".",
+  },
+ 
  "survey": {
     title:
       "Neural combinatorial optimization algorithms for solving vehicle routing problems: A comprehensive survey with perspectives",
@@ -30,7 +53,7 @@ const researchDetails = {
     authors:
       "Rui Cao, Zhiguang Cao, Yihan Huang, Jiaqi Wang, Yuan Jiang, Yubin Xiao, You Zhou",
     abstract: "Neural Combinatorial Optimization (NCO) has emerged as a promising paradigm for solving Vehicle Routing Problems (VRPs) as an alternative to traditional heuristics. However, extending NCO to VRPs with complex constraints remains a significant challenge, as existing methods largely rely on hand-crafted feasibility masks, thereby bypassing the core difficulty of end-to-end constraint learning. In this paper, we define a critical property in constrained VRPs termed the Global Cascading Effect: myopic local decisions can irreversibly lead to the collapse of the future feasible space, resulting in severe constraint violations. We systematically analyze why the prevailing Heavy Encoder Light Decoder (HELD) paradigm, typically trained via reinforcement learning, fails to capture this effect, attributing the failure to three critical couplings: static architectural embeddings, ambiguous trajectory-level feedback, and entangled feature representations. To address these issues, we propose DeCo (Decoupled Constrained Optimization), a streamlined end-to-end framework designed to systematically dismantle these couplings. DeCo leverages a heavy decoder architecture to achieve real-time feasibility perception through step-wise re-embedding, incorporates dense supervised learning for precise credit assignment, and introduces a Decoupled Attention Block with a dual-stream structure to eliminate feature interference. Extensive experiments on complex constrained benchmarks, such as Traveling Salesman Problem with Time Windows (TSPTW) and with Draft Limits (TSPDL), demonstrate that DeCo achieves state-of-the-art (SOTA) performance under a pure end-to-end paradigm without any auxiliary masking mechanisms. Notably, while maintaining optimality comparable to the expert-level LKH solver, DeCo achieves an approximate 1,000x speedup, establishing a superior Pareto frontier for constrained combinatorial optimization problems",
-    paperLink: ".",
+    paperLink: "https://dl.acm.org/doi/abs/10.1145/3770855.3817954",
   },
   "spaef": {
     title:
